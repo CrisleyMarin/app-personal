@@ -1,5 +1,5 @@
 {
- "skill": "f578aba9.dbda7735",
+ "skill": "f578aba9.ac11261b",
  "harness": "1.1",
  "name": "Mi Agenda",
  "prompt": "Un widget en mi iPhone que me permita ver los pendientes de la universidad y trabajo, como mi agenda personal digital. Los pendientes están en mi base Agenda de Notion, donde Claude los apunta, y puedo marcarlos como hechos.",
@@ -9,7 +9,7 @@
   "idea": "Qué entrego primero y qué días están cargados",
   "hero": "El pendiente más urgente, con Hecha",
   "archetype": "color-coded list",
-  "palette": "minimal: white or near-black card, ink and gray text, soft blue for university, gray for work, red only for late",
+  "palette": "girly: blush pink or deep berry, pink hearts for university, lilac flowers for work, a pink bow",
   "type": "rounded, rows 13 over 13"
  },
  "hosts": [

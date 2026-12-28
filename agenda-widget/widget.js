@@ -4,9 +4,8 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
   const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o }), pill = (label, color, { icon, font = 15, ...o }) => HStack({ spacing: 6, clip: "capsule", ...o }, icon ? Icon(icon, { font: 17, weight: "semibold", color }) : null, t(label, font, "semibold", { color, padding: { trailing: icon ? 4 : 0 } }));
   return { ground, well, ink, gray, accent, muted, t, second: (s, font = 15, o = {}) => t(s, font, "regular", { color: gray, ...o }),
     main: (label, action, args, o) => Button({ action, args, hidden: o?.hidden }, pill(label, ground, { height: 40, padding: { horizontal: 16 }, background: ink, ...o, hidden: undefined })),
-    quiet: (label, action, args, o) => Button({ action, args, hidden: o?.hidden }, pill(label, ink, { height: 32, padding: { horizontal: 12 }, border: { color: { color: ink, opacity: 0.2 }, width: 1 }, ...o, hidden: undefined })),
+    quiet: (label, action, args, o) => Button({ action, args, hidden: o?.hidden }, pill(label, ink, { height: 32, padding: { horizontal: 12 }, background: well, ...o, hidden: undefined })),
     round: (icon, label, action, args, o) => Button({ action, args, hidden: o?.hidden }, Icon(icon, { label, font: 17, color: gray, width: 32, height: 32, ...o, hidden: undefined })),
-    tile: (name, o = {}) => Icon(name, { font: 20, color: accent, width: 36, height: 36, background: well, cornerRadius: 12, ...o }),
     hero: (label, value, font = 34, o = {}) => VStack({ align: "leading", spacing: 2 }, t(label, 15, "regular", { color: gray }), t(value, font, "bold", { contentTransition: "numericText", accentable: true, ...o })),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, design: "rounded", ...FULL } }; };
 const DAY = 86400000;
@@ -25,8 +24,8 @@ const sayDay = (day, locale, options = { weekday: "short", month: "short", day: 
 const daysFrom = (first, n) => Array.from({ length: n }, (_, i) => first + i);
 const count = (n, one, many = one + "s") => n + " " + (+n === 1 ? one : many);
 
-const { ink, gray, t, second, hero, tile, round, main, quiet, root } = system({ accent: { light: "#3F6C9B", dark: "#8FB4DA" } });
-const LATE_INK = { light: "#B3372B", dark: "#FF9C8A" }, UNI = { light: "#3F6C9B", dark: "#8FB4DA" }, WORK = { light: "#8A8A8A", dark: "#A6A6A6" };
+const { ink, gray, t, second, hero, round, main, quiet, root } = system({ ground: { light: "#FFE1EC", dark: "#3B1428" }, well: { light: "#FFFFFF", dark: "#5E2442" }, ink: { light: "#5B1237", dark: "#FFE8F1" }, gray: { light: "#5B1237C7", dark: "#FFE8F1BF" }, accent: { light: "#D6246E", dark: "#FF8DB8" }, muted: { light: "#5B1237B3", dark: "#FFE8F199" } });
+const LATE_INK = { light: "#B00F24", dark: "#FFC08A" }, UNI = { light: "#D6246E", dark: "#FF8DB8" }, WORK = { light: "#8A4FC4", dark: "#CDA6F5" };
 const VIEW = "https://app.notion.com/p/444b587957b28198a5edfd4baa074260?v=444b587957b2812baf0f000cf1ee43b0";
 const EVERY = 30, STALE = (EVERY * 2) * 60000, KEEP = 24, LEFT = { maxWidth: "infinity", frameAlign: "leading" }, P = { privacy: true };
 const str = v => (typeof v === "string" ? v.trim() : ""), safe = u => (/^https:\/\/app\.notion\.com\/[^\\\s]*$/.test(u) ? String(u) : "");
@@ -42,9 +41,13 @@ const clock = (x, ctx) => formatOf("es", { hour: "numeric", minute: "2-digit", h
 const when = (x, ctx, short) => { const n = leftOf(x, ctx), hour = x.timed && !short && !isNaN(n) && n >= 0 && n < 7 ? " " + clock(x, ctx) : "";
   return isNaN(n) ? "Sin fecha" : n < 0 ? (short ? "Tarde" : count(-n, "día") + " tarde") : (!n ? "Hoy" : n === 1 ? "Mañana" : sayDay(dayOf(x.due, ctx.timeZone), "es", n < 7 ? { weekday: "short", day: "numeric" } : { month: "short", day: "numeric" })) + hour; };
 const total = (p, s) => p.list.length + p.rest.length + (s.cut ? "+" : "");
-// University is a square, work is a disc: the shapes hold with no color.
-const mark = (area, d = 10) => area === "Trabajo" ? Circle({ fill: WORK, width: d, height: d, ...P }) : RoundedRectangle({ fill: UNI, radius: 3, width: d, height: d, ...P });
-const strip = (all, ctx, high) => { const today = dayOf(ctx.now, ctx.timeZone), size = 12, fit = Math.floor((high - 44) / (size + 3));
+// University is a heart, work is a flower: the shapes hold with no color.
+const mark = (area, d = 13) => Icon(area === "Trabajo" ? "flower" : "heart", { font: d, style: "fill", color: area === "Trabajo" ? WORK : UNI, width: d + 1, height: d + 1, ...P });
+// A bow: 2 loops and 2 tails in 1 shape, with a knot.
+const bow = (w = 30) => ZStack({ width: w, height: w * 0.8, label: "Lazo" },
+  Path({ width: w, height: w * 0.8, fill: UNI, d: [["M", 0.5, 0.36], ["C", 0.36, 0.1, 0.02, -0.04, 0.02, 0.18], ["L", 0.02, 0.56], ["C", 0.02, 0.76, 0.36, 0.62, 0.5, 0.42], ["C", 0.64, 0.62, 0.98, 0.76, 0.98, 0.56], ["L", 0.98, 0.18], ["C", 0.98, -0.04, 0.64, 0.1, 0.5, 0.36], ["Z"], ["M", 0.46, 0.44], ["L", 0.2, 0.92], ["L", 0.36, 0.88], ["L", 0.44, 1], ["L", 0.5, 0.56], ["L", 0.56, 1], ["L", 0.64, 0.88], ["L", 0.8, 0.92], ["L", 0.54, 0.44], ["Z"]] }),
+  RoundedRectangle({ fill: { light: "#A3134F", dark: "#FFD0E2" }, radius: 3, width: w * 0.22, height: w * 0.24, offset: { x: 0, y: -w * 0.09 } }));
+const strip = (all, ctx, high) => { const today = dayOf(ctx.now, ctx.timeZone), size = 13, fit = Math.floor((high - 44) / (size + 4));
   return HStack({ align: "bottom", spacing: 0, height: high, maxWidth: "infinity" }, daysFrom(today, 7).map((day, i) => { const own = all.filter(x => leftOf(x, ctx) === i).sort((x, y) => x.area.localeCompare(y.area)), more = own.length > fit;
     return VStack({ align: "center", spacing: 4, maxWidth: "infinity", height: high }, Spacer({ minLength: 0 }),
       VStack({ spacing: 3 }, more ? t(own.length, 13, "semibold", P) : own.map(x => mark(x.area, size))),
@@ -84,9 +87,9 @@ widget = {
   render(ctx) {
     const f = ctx.family, s = ctx.state, p = picked(ctx), list = p.list, small = f === "small", brief = list.every(x => x.name.length < 32), two = f === "medium" && brief, medium = f === "medium" && !two, xl = f === "extraLarge", wide = f === "extraWide";
     const again = o => round("arrow-clockwise", "Actualizar", "refresh", {}, o);
-    if (!list.length) { const [big, note, icon] = p.rest.length || s.cut || (ctx.loadError && ctx.now - s.at > STALE) ? ["Sin datos", "No cargó", "cloud-slash"] : !s.at ? ["Abriendo", "Tu agenda", "list-checks"] : ["Todo al día", "Sin pendientes", "check-circle"];
+    if (!list.length) { const [big, note] = p.rest.length || s.cut || (ctx.loadError && ctx.now - s.at > STALE) ? ["Sin datos", "No cargó"] : !s.at ? ["Abriendo", "Tu agenda"] : ["Todo al día", "Sin pendientes"];
       const roomy = !small && f !== "medium";
-      return VStack({ ...root, align: "leading", spacing: 12 }, HStack({ align: "top", maxWidth: "infinity" }, tile(icon), Spacer(), again({ frameAlign: "topTrailing" })), Spacer(), hero(note, big, small ? 17 : 28), roomy ? strip([], ctx, 120) : null); }
+      return VStack({ ...root, align: "leading", spacing: 12 }, HStack({ align: "top", maxWidth: "infinity" }, bow(ctx.height > 200 ? 56 : 40), Spacer(), again({ frameAlign: "topTrailing" })), Spacer(), hero(note, big, small ? 17 : 28), roomy ? strip([], ctx, 120) : null); }
     const size = medium ? 15 : 13;
     const due = (x, o) => { const late = leftOf(x, ctx) < 0; return second(when(x, ctx, small), size, { ...P, color: late ? LATE_INK : gray, weight: late ? "semibold" : "regular", ...o }); };
     const key = x => { const on = s.armed?.id === x.id && s.armed.until > ctx.now; return (on || medium ? main : quiet)(on ? "Otra vez" : "Hecha", "done", { id: x.id }, { width: small ? 126 : medium ? 92 : 82, height: medium ? 36 : 32, padding: 0, font: size }); };
@@ -100,7 +103,7 @@ widget = {
     const row = x => small ? VStack({ align: "leading", spacing: 0, height: h, ...LEFT }, (VStack({ align: "leading", spacing: 6, height: 58, ...LEFT, frameAlign: "topLeading" }, title(x), HStack({ spacing: 5, ...LEFT }, x.area ? mark(x.area) : null, x.area ? second(x.area === "Universidad" ? "Uni ·" : x.area + " ·", 13, { fixedSize: true, ...P }) : null, due(x, LEFT)))), Spacer({ minLength: 0 }), key(x))
       : HStack({ spacing: 12, align: medium ? "bottom" : "center" }, words(x, h), key(x));
     const n = total(p, s), head = small ? n + " tareas" : count(n, "pendiente");
-    const pages = List({ id: "tasks", spacing: 0, padding: { leading: 4 } }, Header({ height: 32, padding: { trailing: small ? 0 : 36 } }, t(head, small || f === "medium" ? 15 : 17, "semibold", { contentTransition: "numericText", accentable: true, ...LEFT })), list.map(row));
+    const pages = List({ id: "tasks", spacing: 0, padding: { leading: 4 } }, Header({ height: 32, padding: { trailing: small ? 0 : 36 } }, HStack({ spacing: 8, ...LEFT }, t(head, small || f === "medium" ? 15 : 17, "semibold", { contentTransition: "numericText", accentable: true }), small ? null : bow())), list.map(row));
     const all = ZStack({ align: "topTrailing", ...FULL }, pages, small ? null : again({ width: 36, padding: { trailing: 4 }, frameAlign: "trailing" }));
     const every = [...list, ...p.rest], tally = (word, test, o) => VStack({ align: "leading", height: 60, ...LEFT }, hero(word, every.filter(test).length + (s.cut ? "+" : ""), 28, o));
     const split = () => HStack({ spacing: 8, padding: { leading: 4 } }, tally("Tarde", x => leftOf(x, ctx) < 0, { color: LATE_INK }), tally("Uni", x => x.area === "Universidad"), tally("Trabajo", x => x.area === "Trabajo"));
