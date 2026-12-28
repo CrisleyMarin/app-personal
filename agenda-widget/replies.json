@@ -1,0 +1,9 @@
+{"notion-query-data-sources": {"results": [
+{"date:Fecha:start":"2026-12-27","date:Fecha:is_datetime":0,"Materia o proyecto":"Estadística","Estado":"Pendiente","Área":"Universidad","Tarea":"Entregar la guía 4","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facef01"},
+{"date:Fecha:start":"2026-12-28","date:Fecha:is_datetime":0,"Materia o proyecto":"Tu proyecto","Estado":"En curso","Área":"Trabajo","Tarea":"Enviar informe mensual","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facef02"},
+{"date:Fecha:start":"2026-12-29","date:Fecha:is_datetime":0,"Materia o proyecto":"Tu materia","Estado":"Pendiente","Área":"Universidad","Tarea":"Ejemplo: entregar ensayo","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facefdb"},
+{"date:Fecha:start":"2026-12-30T15:00:00.000Z","date:Fecha:is_datetime":1,"Materia o proyecto":"Tu proyecto","Estado":"Pendiente","Área":"Trabajo","Tarea":"Ejemplo: enviar informe","url":"https://app.notion.com/p/444b587957b2810ca878dbeaedf2b760"},
+{"date:Fecha:start":"2026-12-30","date:Fecha:is_datetime":0,"Materia o proyecto":"Historia","Estado":"Pendiente","Área":"Universidad","Tarea":"Leer capítulos 3 y 4","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facef05"},
+{"date:Fecha:start":"2027-01-02","date:Fecha:is_datetime":0,"Materia o proyecto":"Clientes","Estado":"Pendiente","Área":"Trabajo","Tarea":"Preparar presentación","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facef06"},
+{"Materia o proyecto":"Tesis","Estado":"Pendiente","Área":"Universidad","Tarea":"Buscar bibliografía","url":"https://app.notion.com/p/444b587957b2811cbaecc7bc2facef07"}
+], "has_more": false}}
