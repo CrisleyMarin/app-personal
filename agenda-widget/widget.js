@@ -25,9 +25,8 @@ const sayDay = (day, locale, options = { weekday: "short", month: "short", day: 
 const daysFrom = (first, n) => Array.from({ length: n }, (_, i) => first + i);
 const count = (n, one, many = one + "s") => n + " " + (+n === 1 ? one : many);
 
-const both = c => ({ light: c, dark: c });
-const { gray, t, second, hero, tile, round, main, quiet, root } = system({ ground: { light: "#6B2AA0", dark: "#451B69" }, well: { light: "#571F84", dark: "#331150" }, ink: both("#FFFFFF"), gray: { light: "#FFFFFFC7", dark: "#FFFFFFB8" }, accent: both("#FFC9E1"), muted: { light: "#FFFFFFBF", dark: "#FFFFFF9E" } });
-const LATE_INK = "#FFE066", UNI = "#FFC9E1", WORK = "#9BD8FF";
+const { ink, gray, t, second, hero, tile, round, main, quiet, root } = system({ accent: { light: "#3F6C9B", dark: "#8FB4DA" } });
+const LATE_INK = { light: "#B3372B", dark: "#FF9C8A" }, UNI = { light: "#3F6C9B", dark: "#8FB4DA" }, WORK = { light: "#8A8A8A", dark: "#A6A6A6" };
 const VIEW = "https://app.notion.com/p/444b587957b28198a5edfd4baa074260?v=444b587957b2812baf0f000cf1ee43b0";
 const EVERY = 30, STALE = (EVERY * 2) * 60000, KEEP = 24, LEFT = { maxWidth: "infinity", frameAlign: "leading" }, P = { privacy: true };
 const str = v => (typeof v === "string" ? v.trim() : ""), safe = u => (/^https:\/\/app\.notion\.com\/[^\\\s]*$/.test(u) ? String(u) : "");
@@ -49,7 +48,7 @@ const strip = (all, ctx, high) => { const today = dayOf(ctx.now, ctx.timeZone), 
   return HStack({ align: "bottom", spacing: 0, height: high, maxWidth: "infinity" }, daysFrom(today, 7).map((day, i) => { const own = all.filter(x => leftOf(x, ctx) === i).sort((x, y) => x.area.localeCompare(y.area)), more = own.length > fit;
     return VStack({ align: "center", spacing: 4, maxWidth: "infinity", height: high }, Spacer({ minLength: 0 }),
       VStack({ spacing: 3 }, more ? t(own.length, 13, "semibold", P) : own.map(x => mark(x.area, size))),
-      VStack({ spacing: 6 }, t(sayDay(day, "es", { weekday: "narrow" }), 13, "regular", { color: gray }), t(partsOf(day).n, 13, i ? "regular" : "bold", { color: i ? gray : "#FFFFFF" }))); })); };
+      VStack({ spacing: 6 }, t(sayDay(day, "es", { weekday: "narrow" }), 13, "regular", { color: gray }), t(partsOf(day).n, 13, i ? "regular" : "bold", { color: i ? gray : ink }))); })); };
 
 widget = {
   layout: 2,
